@@ -1,0 +1,264 @@
+[
+  {
+    "id": "collaborations",
+    "title": "Agencies & collaborators",
+    "entries": [
+      {
+        "name": "Jetreal Agency",
+        "context": "Video editing internship across client projects.",
+        "profiles": [{"label": "LinkedIn", "url": "https://www.linkedin.com/company/jetreal-agency/"}],
+        "links": [
+          {"label": "Internship video", "url": "https://drive.google.com/file/d/1jP48xzPkMkfWL_oxztWnbcI7Pi7ltt4L/view?usp=drivesdk"}
+        ]
+      },
+      {
+        "name": "Revenue Mate",
+        "context": "Agency collaboration with Ajay across client videos and projects.",
+        "profiles": [
+          {"label": "LinkedIn", "url": "https://www.linkedin.com/company/revenue-mate/"},
+          {"label": "Ajay on LinkedIn", "url": "https://www.linkedin.com/in/ajayaggarwal-designthinking"}
+        ],
+        "links": [
+          {"label": "Agency edit 1", "url": "https://drive.google.com/file/d/1wcNuQoWRWYai46gtEnX1jG9N-7uZZWpr/view?usp=drivesdk"},
+          {"label": "Agency edit 2", "url": "https://drive.google.com/file/d/1laz-npcIJuuMQykAHQgZNgkgTLj5ZfMV/view?usp=drivesdk"}
+        ]
+      },
+      {
+        "name": "Resbal Digital",
+        "context": "Long-term freelance editing for dental clients and Resbal Digital.",
+        "profiles": [
+          {"label": "Website", "url": "https://resbaldigital.com/"},
+          {"label": "Siya on Instagram", "url": "https://www.instagram.com/resbaldigi"}
+        ],
+        "links": [
+          {"label": "Dental and Resbal Digital projects", "url": "https://drive.google.com/drive/folders/1KRHoQfLcd61uWAoEEtaXtEtD9XpjcMQo"}
+        ]
+      },
+      {
+        "name": "Ankit",
+        "context": "Dental video projects through freelancer referrals.",
+        "links": []
+      },
+      {
+        "name": "Ankur",
+        "context": "Informational reels, long-form videos, and social content.",
+        "links": [
+          {"label": "Informational reels via Ajay", "url": "https://drive.google.com/drive/folders/1NjPdiY09nRJCK9h2ioar9p18T8_-NrW9"},
+          {"label": "Long-form video", "url": "https://drive.google.com/file/d/1wLOMIoOuq1TqvzztPsoPAlrL4Zlb2kQy/view?usp=drivesdk"},
+          {"label": "Project folder 1", "url": "https://drive.google.com/drive/folders/1KoKQGZdWi7CUE0EKz4O6FEUPaIQqANKi"},
+          {"label": "Project folder 2", "url": "https://drive.google.com/drive/folders/1gaY2-BGkAMsdd6MLsrbhH5Nq9o-9BRHj"},
+          {"label": "Project folder 3", "url": "https://drive.google.com/drive/folders/1gwz_GQVQH07WeMlYvsh3n1jpQZbX5nod"},
+          {"label": "Project folder 4", "url": "https://drive.google.com/drive/folders/1kNFJ0GfRT2quAhj8Oqfcvi0xQciRDUUs"}
+        ]
+      },
+      {
+        "name": "Ankur – Shakechillii",
+        "context": "Social content through the Ankur collaboration.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/shakechillii"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DTDujAmki-v/"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "independent",
+    "title": "Independent & international clients",
+    "entries": [
+      {
+        "name": "SM ROCKS",
+        "context": "Independent YouTube editing client.",
+        "profiles": [{"label": "YouTube", "url": "https://www.youtube.com/c/SMROCKS"}],
+        "links": [
+          {"label": "Blinkx trading app review", "url": "https://drive.google.com/file/d/1JXXZsVUtCFTI7iz1YrquFnUd0aR9mOoi/view?usp=sharing"}
+        ]
+      },
+      {
+        "name": "Akhil Sai Pro",
+        "context": "Independent video editing for Akhil.",
+        "links": [
+          {"label": "Project folder", "url": "https://drive.google.com/drive/folders/10nBGUie-KCZ8CU1uyu20nUxo7_X11k_i", "signIn": true}
+        ]
+      },
+      {
+        "name": "Minecraft client",
+        "context": "Minecraft video editing for an international client.",
+        "links": []
+      },
+      {
+        "name": "Matty",
+        "context": "Gaming video editing for an international client.",
+        "profiles": [{"label": "Portfolio", "url": "https://mattyjacks.com/portfolio"}],
+        "links": []
+      },
+      {
+        "name": "Dough Co",
+        "context": "Independent client video.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/dough.co2025"}],
+        "links": [
+          {"label": "Client video", "url": "https://drive.google.com/file/d/1zQAFe1QR2rFCbJulKPCcCMQnzt3IVpPy/view?usp=drivesdk"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "revenue-mate",
+    "title": "Client work via Revenue Mate",
+    "entries": [
+      {
+        "name": "Kiwik Storage Rack",
+        "context": "Multi-month collaboration through Ajay.",
+        "links": [
+          {"label": "Project folder", "url": "https://drive.google.com/drive/folders/1yhHvjURccTjGcdJCklKd31RqiEpA5IlE"}
+        ]
+      },
+      {
+        "name": "Soulflower",
+        "context": "Beauty video editing through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/soulflowerindia"}],
+        "links": [
+          {"label": "Client video", "url": "https://drive.google.com/file/d/1YGZ4uEP9bqIWZ12_P4I0gZFv1GBqUQJY/view?usp=drivesdk"}
+        ]
+      },
+      {
+        "name": "Finance Wali Dost",
+        "context": "Short-form finance editing through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/financewalidost"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DfZkpufRs0E/"}
+        ]
+      },
+      {
+        "name": "Pretty Much Finance",
+        "context": "Finance reel through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/prettymuchfinance"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DfM09BUP8bC/"}
+        ]
+      },
+      {
+        "name": "SMC Global",
+        "context": "Client reel through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/smcglobal.official"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DemHElQkpUw/"}
+        ]
+      },
+      {
+        "name": "Search Education",
+        "context": "Education reels through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/searcheduindia"}],
+        "links": [
+          {"label": "Reel 1", "url": "https://www.instagram.com/reel/DW6TRGajYm8/"},
+          {"label": "Reel 2", "url": "https://www.instagram.com/reel/DW6JfsmAPRY/"},
+          {"label": "Reel 3", "url": "https://www.instagram.com/reel/DW6CAMNj2HG/"},
+          {"label": "Reel 4", "url": "https://www.instagram.com/reel/DW030UhjqwM/"}
+        ]
+      },
+      {
+        "name": "Chebel Patisserie",
+        "context": "Patisserie reels through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/chebelpatisserie"}],
+        "links": [
+          {"label": "Reels folder", "url": "https://drive.google.com/drive/folders/1tiwh2QA1XwBaAYeFiOUoigpQnE1_X0qN"}
+        ]
+      },
+      {
+        "name": "DPL / JFSC",
+        "context": "Client video through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/jfscin"}],
+        "links": [
+          {"label": "Client video", "url": "https://drive.google.com/file/d/1tywfGbfRKPX2p7rDRg2pf5pOiV98sh2l/view?usp=drivesdk"}
+        ]
+      },
+      {
+        "name": "Gulmohar Bagh",
+        "context": "Client reel through Ajay.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/gulmoharbagh"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DVWLXUpExYe/"}
+        ]
+      },
+      {
+        "name": "Additional Revenue Mate edits",
+        "context": "Video and reel edits through Ajay.",
+        "links": [
+          {"label": "Client video", "url": "https://drive.google.com/file/d/1hcDBbEerPMOaBXKM7UFZ-F4Z2PLgSrIk/view?usp=drivesdk", "signIn": true},
+          {"label": "Client reel", "url": "https://drive.google.com/file/d/15q-YlmGfEq_wKtf543Hlxw1n2o_xfrLD/view?usp=drivesdk"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brand-work",
+    "title": "Other brand projects",
+    "entries": [
+      {
+        "name": "Peekaaboo Kids",
+        "context": "Reel and client projects.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/peekaabookids"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DWx-0j1Afnr/"},
+          {"label": "Project folder 1", "url": "https://drive.google.com/drive/folders/191iBbHyR2hRTgCUoenLdSGufYYE-WN24"},
+          {"label": "Project folder 2", "url": "https://drive.google.com/drive/folders/1L6VGfzNIEhx1hn-AyScEt4MeEMrS6Vrj"}
+        ]
+      },
+      {
+        "name": "Your Win Coach",
+        "context": "Coaching reel.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/_yourwincoach"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DQQy_d5ga9Y/"}
+        ]
+      },
+      {
+        "name": "Bano Nutrismart",
+        "context": "Nutrition client.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/bano.nutrismart"}],
+        "links": []
+      },
+      {
+        "name": "House of Beauty India",
+        "context": "Beauty video editing.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/houseofbeautyindia"}],
+        "links": [
+          {"label": "Client video", "url": "https://drive.google.com/file/d/1-PIOgnaWOEffx-zUk1legC95ohbPiYcT/view?usp=drivesdk"}
+        ]
+      },
+      {
+        "name": "Dazzle Crest",
+        "context": "Jewellery video editing.",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/dazzle_crest"}],
+        "links": [
+          {"label": "Client video 1", "url": "https://drive.google.com/file/d/1_cVfS7hclYcM6qXrp_Z9DH2mfHNAH_k8/view?usp=drivesdk"},
+          {"label": "Client video 2", "url": "https://drive.google.com/file/d/1l0MjYd4fCfdH2EIl8n3untyBVhUkSR9l/view?usp=drivesdk"}
+        ]
+      },
+      {
+        "name": "Dr. Amrita Pritam",
+        "profiles": [
+          {"label": "Instagram", "url": "https://www.instagram.com/dr_amritapritam"},
+          {"label": "Second Instagram account", "url": "https://www.instagram.com/dr.amritapritam"}
+        ],
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "additional-samples",
+    "title": "Additional samples",
+    "entries": [
+      {
+        "name": "Video samples",
+        "context": "Video editing samples.",
+        "links": [
+          {"label": "Video sample 1", "url": "https://drive.google.com/file/d/1hiT1PPS44IwIk-ZHlsh8N6vn0qKoQg6c/view?usp=drivesdk"},
+          {"label": "Video sample 2", "url": "https://drive.google.com/file/d/1DGudo7eAhpAYdnRQLNlmfy21HX_I54YS/view?usp=drivesdk"},
+          {"label": "Video sample 3", "url": "https://drive.google.com/file/d/19bxx6-2TqKTY_9eCIvuraneBC67CViHb/view?usp=drivesdk"},
+          {"label": "Video sample 4", "url": "https://drive.google.com/file/d/1X4O9tshBNnFIDleFmTlShlh39XhI2YR9/view?usp=drivesdk"},
+          {"label": "Video sample 5", "url": "https://drive.google.com/file/d/126ANTG5pCnuDlPfDBnyNar9-RiZ2jAQP/view?usp=drivesdk"}
+        ]
+      }
+    ]
+  }
+]

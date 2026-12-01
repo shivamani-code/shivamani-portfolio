@@ -1,0 +1,101 @@
+{
+  "checkedOn": "2026-12-01",
+  "carousel": [
+    {
+      "lead": ["Pretty Much Finance", "Soulflower", "Your Win Coach", "Jetreal Agency", "Chebel Patisserie", "Ankur – Shakechillii"],
+      "tail": []
+    },
+    {
+      "lead": ["SM ROCKS", "House of Beauty India", "Bano Nutrismart", "Peekaaboo Kids"],
+      "tail": ["Finance Wali Dost", "SMC Global"]
+    }
+  ],
+  "profiles": {
+    "https://www.linkedin.com/company/jetreal-agency/": {
+      "audience": "1,159 followers",
+      "avatar": "/media/clients/jetreal-agency.webp"
+    },
+    "https://www.linkedin.com/company/revenue-mate/": {
+      "audience": "6 followers",
+      "avatar": "/media/clients/revenue-mate.webp"
+    },
+    "https://www.instagram.com/resbaldigi": {
+      "audience": "943 followers",
+      "avatar": "/media/clients/resbaldigi.webp"
+    },
+    "https://www.instagram.com/shakechillii": {
+      "audience": "4,596 followers",
+      "avatar": "/media/clients/shakechillii.webp"
+    },
+    "https://www.youtube.com/c/SMROCKS": {
+      "audience": "1.21M subscribers",
+      "avatar": "/media/clients/smrocks.webp"
+    },
+    "https://mattyjacks.com/portfolio": {
+      "avatar": "/media/clients/mattyjacks.webp"
+    },
+    "https://www.instagram.com/dough.co2025": {
+      "audience": "483 followers",
+      "avatar": "/media/clients/dough-co2025.webp"
+    },
+    "https://www.instagram.com/soulflowerindia": {
+      "audience": "249K followers",
+      "avatar": "/media/clients/soulflowerindia.webp"
+    },
+    "https://www.instagram.com/financewalidost": {
+      "audience": "15K followers",
+      "avatar": "/media/clients/financewalidost.webp"
+    },
+    "https://www.instagram.com/prettymuchfinance": {
+      "audience": "1M followers",
+      "avatar": "/media/clients/prettymuchfinance.webp"
+    },
+    "https://www.instagram.com/smcglobal.official": {
+      "audience": "80K followers",
+      "avatar": "/media/clients/smcglobal-official.webp"
+    },
+    "https://www.instagram.com/searcheduindia": {
+      "audience": "5,297 followers",
+      "avatar": "/media/clients/searcheduindia.webp"
+    },
+    "https://www.instagram.com/chebelpatisserie": {
+      "audience": "15K followers",
+      "avatar": "/media/clients/chebelpatisserie.webp"
+    },
+    "https://www.instagram.com/jfscin": {
+      "audience": "4,656 followers",
+      "avatar": "/media/clients/jfscin.webp"
+    },
+    "https://www.instagram.com/gulmoharbagh": {
+      "audience": "2,774 followers",
+      "avatar": "/media/clients/gulmoharbagh.webp"
+    },
+    "https://www.instagram.com/peekaabookids": {
+      "audience": "83K followers",
+      "avatar": "/media/clients/peekaabookids.webp"
+    },
+    "https://www.instagram.com/_yourwincoach": {
+      "audience": "149K followers",
+      "avatar": "/media/clients/yourwincoach.webp"
+    },
+    "https://www.instagram.com/bano.nutrismart": {
+      "audience": "102K followers",
+      "avatar": "/media/clients/bano-nutrismart.webp"
+    },
+    "https://www.instagram.com/houseofbeautyindia": {
+      "audience": "378K followers",
+      "avatar": "/media/clients/houseofbeautyindia.webp"
+    },
+    "https://www.instagram.com/dazzle_crest": {
+      "audience": "2,470 followers",
+      "avatar": "/media/clients/dazzle-crest.webp"
+    },
+    "https://www.instagram.com/dr_amritapritam": {
+      "audience": "458 followers",
+      "avatar": "/media/clients/dr-amrita-pritam.webp"
+    },
+    "https://www.instagram.com/dr.amritapritam": {
+      "audience": "972 followers"
+    }
+  }
+}

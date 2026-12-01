@@ -1,0 +1,85 @@
+{
+  "profile": {
+    "name": "Shivamani",
+    "role": "Video Editor and Freelancer",
+    "tagline": "Editing and motion design for creators and brands.",
+    "bio": "I'm a freelance Web Developer, Video Editor, and Graphic Designer with 3 years of experience. I combine creativity and technology to build engaging websites, craft compelling videos, and design impactful visuals. I'm passionate about turning ideas into meaningful digital experiences.",
+    "heroImage": {"desktop": null, "mobile": null, "alt": "Shivamani"},
+    "experience": {"display": "3 years", "approved": true},
+    "showreelSlug": null,
+    "featuredProjectSlug": "jetreal-internship"
+  },
+  "journey": [
+    {"slug": "jetreal", "name": "Jetreal Agency", "role": "Video editing internship", "dates": null, "contribution": null, "image": null, "approved": true},
+    {"slug": "resbal-digital", "name": "Resbal Digital", "role": "Freelance video editing", "dates": null, "contribution": null, "image": null, "approved": true},
+    {"slug": "ajay", "name": "Revenue Mate", "role": "Freelance video editing", "dates": null, "contribution": null, "image": null, "approved": true},
+    {"slug": "freelanxo", "name": "Freelanxo", "role": "Own agency", "dates": null, "contribution": null, "image": null, "approved": true}
+  ],
+  "services": [
+    {"slug": "video-editing", "name": "Video Editing", "description": "Story, pacing and polish for reels, shorts and longer videos.", "projectSlugs": [], "approved": true},
+    {"slug": "web-developer", "name": "Web Developer", "description": "Responsive portfolio websites and landing pages.", "projectSlugs": [], "approved": true},
+    {"slug": "graphics-designer", "name": "Graphics Designer", "description": "Graphics for social posts, thumbnails and digital content.", "projectSlugs": [], "approved": true},
+    {"slug": "freelancer", "name": "Freelancer", "description": "Project-based support across video, web and design.", "projectSlugs": [], "approved": true}
+  ],
+  "metrics": [
+    {"label": "Clients", "display": "50+", "definition": null, "asOf": null, "approved": false},
+    {"label": "Projects", "display": "150+", "definition": null, "asOf": null, "approved": true},
+    {"label": "Videos", "display": "500+", "definition": null, "asOf": null, "approved": true},
+    {"label": "International Clients", "display": "5+", "definition": null, "asOf": null, "approved": false}
+  ],
+  "clients": [],
+  "projects": [
+    {
+      "slug": "jetreal-internship",
+      "title": "Jetreal Agency Internship Edit",
+      "status": "published",
+      "relationship": "Agency internship",
+      "role": "Video editing",
+      "brief": "A featured edit from my internship at Jetreal Agency, where I edited videos for the agency’s clients.",
+      "editingDecision": null,
+      "credits": ["Editing by Shivamani during the Jetreal Agency internship"],
+      "ratio": "16:9",
+      "durationSeconds": null,
+      "poster": "/media/jetreal-internship.webp",
+      "video": null,
+      "captions": null,
+      "alternateWatchUrl": "https://drive.google.com/file/d/1jP48xzPkMkfWL_oxztWnbcI7Pi7ltt4L/view?usp=drivesdk",
+      "rightsApproved": true
+    },
+    {
+      "slug": "finance-wali-dost",
+      "title": "Finance Wali Dost Reel",
+      "status": "published",
+      "relationship": "Client work via Revenue Mate",
+      "role": "Short-form editing",
+      "brief": "An Instagram reel about checking the BIS hallmark when buying gold, edited for Finance Wali Dost through Ajay at Revenue Mate.",
+      "editingDecision": null,
+      "credits": ["Editing by Shivamani", "Finance Wali Dost via Revenue Mate"],
+      "ratio": "9:16",
+      "durationSeconds": null,
+      "poster": "/media/finance-wali-dost.webp",
+      "video": null,
+      "captions": null,
+      "alternateWatchUrl": "https://www.instagram.com/reel/DfZkpufRs0E/",
+      "rightsApproved": true
+    },
+    {
+      "slug": "sm-rocks-blinkx",
+      "title": "SM ROCKS · Blinkx App Review",
+      "status": "published",
+      "relationship": "Independent client",
+      "role": "Video editing",
+      "brief": "A YouTube video for SM ROCKS reviewing the Blinkx trading app for beginners.",
+      "editingDecision": null,
+      "credits": ["Editing by Shivamani", "SM ROCKS"],
+      "ratio": "16:9",
+      "durationSeconds": null,
+      "poster": "/media/sm-rocks-blinkx.webp",
+      "video": null,
+      "captions": null,
+      "alternateWatchUrl": "https://drive.google.com/file/d/1JXXZsVUtCFTI7iz1YrquFnUd0aR9mOoi/view?usp=sharing",
+      "rightsApproved": true
+    }
+  ],
+  "contact": {"email": "freelanxo.shivamani@gmail.com", "subject": "Portfolio project enquiry", "links": []}
+}

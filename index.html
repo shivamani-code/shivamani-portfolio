@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f0" />
+    <style>
+      html[data-startup="pending"] { background: #f4f5f0; color-scheme: light; scrollbar-color: transparent #f4f5f0; }
+      html[data-startup="pending"] #root { opacity: 0; }
+    </style>
+    <script>
+      const startupRoot = document.documentElement;
+      const openingHome = location.pathname === '/' && (!location.hash || location.hash === '#top');
+      const restoringPage = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      if (openingHome && !restoringPage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        startupRoot.dataset.startup = 'pending';
+        setTimeout(() => {
+          if (startupRoot.dataset.startup === 'pending') delete startupRoot.dataset.startup;
+        }, 1600);
+      }
+    </script>
+    <!-- page-meta -->
+    <title>Shivamani — Video Editor &amp; Freelancer</title>
+  </head>
+  <body>
+    <div id="top" aria-hidden="true"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
