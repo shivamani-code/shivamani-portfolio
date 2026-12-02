@@ -1,13 +1,15 @@
 import source from './content.json';
 import archiveSource from './work-archive.json';
+import featuredVideoGroups from './featured-videos.json';
 import profileSource from './client-profiles.json';
 import previewSource from './project-previews.json';
 
-type ArchiveLink = { label: string; url: string; signIn?: boolean };
+export type ArchiveLink = { label: string; url: string; signIn?: boolean };
+type ArchiveEntry = { name: string; context?: string; profiles?: ArchiveLink[]; links: ArchiveLink[] };
 type ArchiveGroup = {
   id: string;
   title: string;
-  entries: { name: string; context?: string; profiles?: ArchiveLink[]; links: ArchiveLink[] }[];
+  entries: ArchiveEntry[];
 };
 
 export type Project = {
@@ -130,6 +132,8 @@ export type ShowcaseVideo = {
 };
 
 const previewDirectory = media + 'project-previews/';
+type ShowcaseLayout = keyof typeof featuredVideoGroups;
+export type FeaturedShowcaseVideo = ShowcaseVideo & { layout: ShowcaseLayout };
 const playable = new Set<string>(previewSource.playable);
 const folderVideos: Record<string, { id: string; title?: string }[]> = previewSource.folders;
 const clientAvatars = new Map(clientProfiles.map(client => [client.name, client.avatar ?? undefined]));
@@ -158,14 +162,12 @@ function previewFor(id: string) {
 }
 
 const showcase = new Map<string, ShowcaseVideo>();
-const showcaseFeatures = new Set<string>();
 for (const project of [...galleryProjects, ...approved]) {
   if (project.preview) continue;
   const url = project.alternateWatchUrl ?? project.video;
   if (!url) continue;
   const source = project.alternateWatchUrl && linkedMedia(project.alternateWatchUrl);
   const id = source ? source.id : project.slug;
-  showcaseFeatures.add(id);
   showcase.set(id, {
     id, title: project.title, url, platform: source ? source.platform : 'Video',
     preview: project.video ?? undefined, poster: project.poster ?? undefined, ...previewFor(id),
@@ -204,21 +206,25 @@ for (const group of workArchive) {
   }
 }
 
-const leadVideos = [...showcase.values()].filter(video => showcaseFeatures.has(video.id));
-const otherVideos = new Map<string, ShowcaseVideo[]>();
-for (const video of showcase.values()) {
-  if (showcaseFeatures.has(video.id)) continue;
-  const client = video.client ?? video.id;
-  const group = otherVideos.get(client);
-  if (group) group.push(video);
-  else otherVideos.set(client, [video]);
+export const projectVideos = [...showcase.values()].filter(video => !video.folder);
+const featuredGroups = Object.entries(featuredVideoGroups) as [ShowcaseLayout, string[]][];
+export const featuredProjectVideos: FeaturedShowcaseVideo[] = featuredGroups.flatMap(([layout, ids]) => ids.flatMap(id => {
+  const video = showcase.get(id);
+  return video && !video.folder ? [{ ...video, layout }] : [];
+}));
+
+export function archiveEntryMedia(entry: ArchiveEntry) {
+  const videos = projectVideos.filter(video => video.client === entry.name);
+  const videoIds = new Set(videos.map(video => video.id));
+  const sourceLinks = entry.links.filter(link => {
+    const media = linkedMedia(link.url);
+    return !media || media.folder || !videoIds.has(media.id);
+  });
+  return {
+    sources: [...(entry.profiles ?? []), ...sourceLinks],
+    videos: videos.map(({ title, url, signIn }) => ({ label: title, url, signIn })),
+  };
 }
-// Give each client a turn before showing a second clip from a larger folder.
-const longestGroup = Math.max(0, ...[...otherVideos.values()].map(group => group.length));
-export const projectVideos = [
-  ...leadVideos,
-  ...Array.from({ length: longestGroup }, (_, index) => [...otherVideos.values()].flatMap(group => group[index] ? [group[index]] : [])).flat(),
-];
 export const contactLinks = data.contact.links.filter(link => link.approved);
 export const portrait = data.profile.heroImage.desktop ?? (inPreview ? `${media}hero-concept.webp` : null);
 export const portraitMobile = data.profile.heroImage.mobile ?? (inPreview && !data.profile.heroImage.desktop ? `${media}hero-concept-mobile.webp` : null);
@@ -288,6 +294,12 @@ export function validateContent(assetExists: (path: string) => boolean, raw: Por
     const { preview, poster } = previewFor(id);
     asset(preview);
     asset(poster);
+  }
+  const featuredIds = new Set<string>();
+  for (const id of Object.values(featuredVideoGroups).flat()) {
+    const video = showcase.get(id);
+    if (!video || video.folder || featuredIds.has(id)) throw new Error(`Invalid or duplicate featured video ${id}`);
+    featuredIds.add(id);
   }
   for (const client of data.clients.filter(item => item.approved)) {
     asset(client.logo);

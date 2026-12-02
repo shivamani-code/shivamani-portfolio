@@ -77,6 +77,7 @@
         "name": "Akhil Sai Pro",
         "context": "Independent video editing for Akhil.",
         "links": [
+          {"label": "JCB Final", "url": "https://drive.google.com/file/d/1EFRJHE0bNZSaJh1fy97HUtizoKO8Ef4W/view"},
           {"label": "Project folder", "url": "https://drive.google.com/drive/folders/10nBGUie-KCZ8CU1uyu20nUxo7_X11k_i", "signIn": true}
         ]
       },
@@ -125,7 +126,8 @@
         "context": "Short-form finance editing through Ajay.",
         "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/financewalidost"}],
         "links": [
-          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DfZkpufRs0E/"}
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DfZkpufRs0E/"},
+          {"label": "Additional Instagram reel", "url": "https://www.instagram.com/reel/Ddym86HJXbW/"}
         ]
       },
       {
@@ -141,7 +143,8 @@
         "context": "Client reel through Ajay.",
         "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/smcglobal.official"}],
         "links": [
-          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DemHElQkpUw/"}
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DemHElQkpUw/"},
+          {"label": "Additional Instagram reel", "url": "https://www.instagram.com/reel/DgCt1vRIDYb/"}
         ]
       },
       {
@@ -215,14 +218,24 @@
         "name": "Bano Nutrismart",
         "context": "Nutrition client.",
         "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/bano.nutrismart"}],
-        "links": []
+        "links": [
+          {"label": "Project folder", "url": "https://drive.google.com/drive/folders/16tcLTjxyGADb96J5fQ5iXVtkMjGH-99Q", "signIn": true}
+        ]
       },
       {
         "name": "House of Beauty India",
         "context": "Beauty video editing.",
         "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/houseofbeautyindia"}],
         "links": [
-          {"label": "Client video", "url": "https://drive.google.com/file/d/1-PIOgnaWOEffx-zUk1legC95ohbPiYcT/view?usp=drivesdk"}
+          {"label": "Client video", "url": "https://drive.google.com/file/d/1-PIOgnaWOEffx-zUk1legC95ohbPiYcT/view?usp=drivesdk"},
+          {"label": "Project folder", "url": "https://drive.google.com/drive/folders/1Z0TugBHLnJKUdmjH1GHPF979V1Bfvsfz"}
+        ]
+      },
+      {
+        "name": "BoostGrad",
+        "profiles": [{"label": "Instagram", "url": "https://www.instagram.com/boostgrad"}],
+        "links": [
+          {"label": "Instagram reel", "url": "https://www.instagram.com/reel/DTfX1R7jRcY/"}
         ]
       },
       {
@@ -256,7 +269,8 @@
           {"label": "Video sample 2", "url": "https://drive.google.com/file/d/1DGudo7eAhpAYdnRQLNlmfy21HX_I54YS/view?usp=drivesdk"},
           {"label": "Video sample 3", "url": "https://drive.google.com/file/d/19bxx6-2TqKTY_9eCIvuraneBC67CViHb/view?usp=drivesdk"},
           {"label": "Video sample 4", "url": "https://drive.google.com/file/d/1X4O9tshBNnFIDleFmTlShlh39XhI2YR9/view?usp=drivesdk"},
-          {"label": "Video sample 5", "url": "https://drive.google.com/file/d/126ANTG5pCnuDlPfDBnyNar9-RiZ2jAQP/view?usp=drivesdk"}
+          {"label": "Video sample 5", "url": "https://drive.google.com/file/d/126ANTG5pCnuDlPfDBnyNar9-RiZ2jAQP/view?usp=drivesdk"},
+          {"label": "Sample folder", "url": "https://drive.google.com/drive/folders/1hXOuHNESuvJ_UJWPEWCLsdcG9Q9zLVrf", "signIn": true}
         ]
       }
     ]

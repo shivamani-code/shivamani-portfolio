@@ -252,7 +252,7 @@ export function useJourneyMotion(
   return (index: number) => move.current(index);
 }
 
-export function useMarqueeRows(tracks: RefObject<HTMLDivElement | null>, paused = false) {
+export function useMarqueeRows(tracks: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const viewport = tracks.current;
     if (!viewport) return;
@@ -281,7 +281,7 @@ export function useMarqueeRows(tracks: RefObject<HTMLDivElement | null>, paused 
     }
 
     function schedule() {
-      if (!frame && !paused && rows.some(row => row.visible) && !motion.matches) frame = requestAnimationFrame(animate);
+      if (!frame && rows.some(row => row.visible) && !motion.matches) frame = requestAnimationFrame(animate);
     }
 
     function animate(now: number) {
@@ -359,5 +359,5 @@ export function useMarqueeRows(tracks: RefObject<HTMLDivElement | null>, paused 
       resize.disconnect();
       touchListeners.forEach(remove => remove());
     };
-  }, [tracks, paused]);
+  }, [tracks]);
 }

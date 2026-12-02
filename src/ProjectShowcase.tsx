@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import type { ShowcaseVideo } from './content';
-import { useMarqueeRows } from './motion';
+import type { FeaturedShowcaseVideo } from './content';
+import { VideoDialog } from './VideoDialog';
 import { PlayIcon } from './WorkGallery';
 
-function useAutoplayPreviews(tracks: RefObject<HTMLDivElement | null>, paused: boolean) {
+function useAutoplayPreviews(gallery: RefObject<HTMLDivElement | null>, suspended: boolean) {
   useEffect(() => {
-    if (paused || !tracks.current) return;
-    const videos = [...tracks.current.querySelectorAll<HTMLVideoElement>('video[data-preview-src]')];
+    if (suspended || !gallery.current) return;
+    const videos = [...gallery.current.querySelectorAll<HTMLVideoElement>('video[data-preview-src]')];
     const visible = new Set<HTMLVideoElement>();
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const threshold = .65;
+    const threshold = .6;
 
     function stop(video: HTMLVideoElement) {
       delete video.dataset.playing;
@@ -46,69 +46,88 @@ function useAutoplayPreviews(tracks: RefObject<HTMLDivElement | null>, paused: b
     document.addEventListener('visibilitychange', syncPlayback);
     return () => {
       observer.disconnect();
-      document.removeEventListener('visibilitychange', syncPlayback);
       motion.removeEventListener('change', syncPlayback);
+      document.removeEventListener('visibilitychange', syncPlayback);
       videos.forEach(stop);
     };
-  }, [tracks, paused]);
+  }, [gallery, suspended]);
 }
 
-export function ProjectShowcase({ items }: { items: ShowcaseVideo[] }) {
-  const tracks = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
-  const rows = [items.filter((_, index) => index % 2 === 0), items.filter((_, index) => index % 2 === 1)].filter(row => row.length);
-  useMarqueeRows(tracks, paused);
-  useAutoplayPreviews(tracks, paused);
+function drivePlayer(video: FeaturedShowcaseVideo) {
+  if (video.platform !== 'Google Drive' || video.signIn) return undefined;
+  return 'https://drive.google.com/file/d/' + video.id + '/preview';
+}
+
+type OpenVideo = (video: FeaturedShowcaseVideo, trigger: HTMLButtonElement) => void;
+
+function ShowcaseCard({ video, onOpen }: { video: FeaturedShowcaseVideo; onOpen: OpenVideo }) {
+  const playable = video.preview || drivePlayer(video);
+  const label = [video.client, video.title].filter(Boolean).join(' · ');
+  const card = <>
+    <span className="showcase-frame">
+      {video.poster ? <img className="showcase-still" src={video.poster} alt="" loading="lazy" decoding="async" /> :
+        video.avatar && <img className="showcase-avatar" src={video.avatar} alt="" loading="lazy" decoding="async" />}
+      {video.preview && <video className="showcase-video" data-preview-src={video.preview}
+        muted playsInline loop preload="none" aria-hidden="true" />}
+      {playable ? <span className="showcase-play" aria-hidden="true"><PlayIcon /></span> :
+        <span className="showcase-source-tag">Open on {video.platform} <span aria-hidden="true">↗</span></span>}
+    </span>
+    <span className="showcase-copy">
+      <span className="showcase-name">{video.client ?? video.title}</span>
+      {video.client && <span className="showcase-title">{video.title}</span>}
+    </span>
+  </>;
+
+  return <li className={'showcase-item showcase-item--' + video.layout}>
+    {playable
+      ? <button type="button" className="showcase-card" aria-label={'Play ' + label}
+        onClick={event => onOpen(video, event.currentTarget)}>{card}</button>
+      : <a className="showcase-card" href={video.url} target="_blank" rel="noreferrer"
+        aria-label={'Open ' + label + ' on ' + video.platform}>{card}</a>}
+  </li>;
+}
+
+export function ProjectShowcase({ items }: { items: FeaturedShowcaseVideo[] }) {
+  const gallery = useRef<HTMLDivElement>(null);
+  const [selection, setSelection] = useState<{ video: FeaturedShowcaseVideo; trigger: HTMLButtonElement } | null>(null);
+  const spotlight = items.filter(video => video.layout === 'lead' || video.layout === 'paired');
+  const rows = [
+    { layout: 'portrait', title: 'Vertical edits' },
+    { layout: 'landscape', title: 'Widescreen edits' },
+  ];
+  const open: OpenVideo = (video, trigger) => setSelection({ video, trigger });
+  useAutoplayPreviews(gallery, selection !== null);
 
   return <section className="ink project-showcase" id="projects" aria-labelledby="project-showcase-title">
-    <div className="shell showcase-inner scene-reveal">
+    <div className="shell showcase-inner scene-reveal" ref={gallery}>
       <h2 id="project-showcase-title" className="section-heading">Project breakdowns</h2>
-      <div className="showcase-tracks" id="project-showcase-tracks" ref={tracks}>
-        {rows.map((row, index) => <div className="showcase-row" data-marquee-row key={index}
-          role="region" aria-label={`Project videos, row ${index + 1}`} tabIndex={0}
-          onKeyDown={event => {
-            if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-            const strip = event.currentTarget;
-            const step = strip.clientWidth * .86;
-            const destination = { ArrowLeft: strip.scrollLeft - step, ArrowRight: strip.scrollLeft + step, Home: 0, End: strip.scrollWidth }[event.key];
-            if (destination === undefined) return;
-            event.preventDefault();
-            strip.scrollTo({ left: destination, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-          }}>
-          <div className="showcase-track">
-            {[false, true].map(copy => <ul className={copy ? 'showcase-list showcase-list-copy' : 'showcase-list'} data-marquee-cycle
-              key={String(copy)} aria-hidden={copy || undefined}>
-              {row.map(video => <li className="showcase-item" key={video.id}>
-                <a className="showcase-card" href={video.url} target="_blank" rel="noreferrer" tabIndex={copy ? -1 : undefined}
-                  aria-label={`Open ${video.client ? video.client + ', ' : ''}${video.title} on ${video.platform}`}>
-                  <div className="showcase-frame">
-                    {video.poster ? <img className="showcase-still" src={video.poster} alt="" loading="lazy" decoding="async" /> :
-                      video.avatar && <img className="showcase-avatar" src={video.avatar} alt="" loading="lazy" decoding="async" />}
-                    {video.preview && <video className="showcase-video" data-preview-src={video.preview}
-                      muted playsInline loop preload="none" aria-hidden="true" />}
-                    {video.signIn ? <span className="showcase-source-tag">Access required</span> :
-                      video.folder ? <span className="showcase-source-tag">Open folder</span> :
-                        <span className="showcase-play" aria-hidden="true"><PlayIcon /></span>}
-                  </div>
-                  <div className="showcase-copy">
-                    {video.client && <span className="showcase-client">
-                      {video.avatar && <img src={video.avatar} alt="" width="17" height="17" loading="lazy" />}
-                      {video.client}
-                    </span>}
-                    <h3>{video.title}</h3>
-                    <span className="showcase-platform">{video.platform}</span>
-                    <span className="showcase-source-arrow" aria-hidden="true">↗</span>
-                  </div>
-                </a>
-              </li>)}
-            </ul>)}
-          </div>
-        </div>)}
-      </div>
-      {items.length > 1 && <div className="showcase-controls">
-        <button type="button" className="showcase-motion-button" aria-controls="project-showcase-tracks"
-          onClick={() => setPaused(value => !value)}>{paused ? 'Resume motion' : 'Pause motion'}</button>
-      </div>}
+      {spotlight.length > 0 && <ul className="showcase-spotlight" aria-label="Featured edits">
+        {spotlight.map(video => <ShowcaseCard video={video} onOpen={open} key={video.id} />)}
+      </ul>}
+      {rows.map(({ layout, title }) => {
+        const videos = items.filter(video => video.layout === layout);
+        if (!videos.length) return null;
+        const heading = 'showcase-' + layout + '-title';
+        return <div className="showcase-group" key={layout}>
+          <h3 id={heading}>{title}</h3>
+          <ul className={'showcase-rail showcase-rail--' + layout} aria-labelledby={heading}>
+            {videos.map(video => <ShowcaseCard video={video} onOpen={open} key={video.id} />)}
+          </ul>
+        </div>;
+      })}
     </div>
+    {selection && <VideoDialog
+      media={{
+        title: selection.video.title,
+        context: selection.video.client ?? 'Project breakdowns',
+        src: selection.video.preview,
+        poster: selection.video.poster,
+        embed: selection.video.preview ? undefined : drivePlayer(selection.video),
+        source: { url: selection.video.url, label: 'Watch full video on ' + selection.video.platform },
+        preview: Boolean(selection.video.preview),
+      }}
+      returnTo={selection.trigger}
+      onClose={() => setSelection(null)}
+    />}
   </section>;
 }

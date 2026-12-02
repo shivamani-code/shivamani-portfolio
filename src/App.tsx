@@ -1,7 +1,8 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-  aboutImages, archivePath, aspectRatio, clientProfiles, clientRows, contactLinks, data, durationLabel, externalWatch, galleryProjects, inPreview,
-  isWorkArchive, journey, journeyImages, metrics, portrait, portraitMobile, projectForPath, projectPath, projectVideos, services, workArchive, type Project,
+  aboutImages, archiveEntryMedia, aspectRatio, clientProfiles, clientRows, contactLinks, data, durationLabel, externalWatch,
+  featuredProjectVideos, galleryProjects, inPreview, isWorkArchive, journey, journeyImages, metrics, portrait, portraitMobile, projectForPath,
+  projectPath, services, workArchive, type ArchiveLink, type Project,
 } from './content';
 import { VideoDialog } from './VideoDialog';
 import { PlayIcon, WatchAction, WorkGallery, type WatchProject } from './WorkGallery';
@@ -16,7 +17,6 @@ function SiteNav({ home = false }: { home?: boolean }) {
     <div className="nav-inner">
       <a className="wordmark" href={home ? '#top' : '/'} aria-label="Shivamani home">{profile.name}</a>
       <nav aria-label="Primary navigation" className="nav-links">
-        {galleryProjects.length > 0 && <a href={anchor('work')}>Work</a>}
         <a href={anchor('about')}>About</a>
       </nav>
       <a className="nav-contact" href={anchor('contact')}>Contact</a>
@@ -239,7 +239,7 @@ function Services() {
         {displayed && <div className="service-detail" key={displayed.slug}>
           <h3>{displayed.name}</h3>
           <p>{displayed.description}</p>
-          <a className="service-detail-link" href={linked ? projectPath(linked) : showWork ? '#work' : '#contact'}>
+          <a className="service-detail-link" href={linked ? projectPath(linked) : '#contact'}>
             {linked ? 'See example' : showWork ? 'See video work' : 'Discuss this service'} <span aria-hidden="true">→</span>
           </a>
         </div>}
@@ -357,17 +357,7 @@ function Home({ onWatch }: { onWatch: WatchProject }) {
       {services.length > 0 && <Services />}
       {metrics.length > 0 && <Impact />}
       {clientProfiles.length > 0 && <Clients />}
-      {galleryProjects.length > 0 && <section className="paper work" id="work" aria-labelledby="work-title">
-        <div className="shell work-inner scene-reveal">
-          <div className="work-heading">
-            <SectionHeading id="work-title">Selected work</SectionHeading>
-            <a className="text-link archive-link" href={archivePath}>Browse the work archive <span aria-hidden="true">→</span></a>
-            {inPreview && galleryProjects.some(item => item.preview) && <p className="preview-label">Sample clips for playback preview</p>}
-          </div>
-          <WorkGallery items={galleryProjects} onWatch={onWatch} />
-        </div>
-      </section>}
-      {projectVideos.length > 0 && <ProjectShowcase items={projectVideos} />}
+      {featuredProjectVideos.length > 0 && <ProjectShowcase items={featuredProjectVideos} />}
       <Contact />
     </main>
     <Footer home />
@@ -384,7 +374,7 @@ function ProjectPage({ project, onWatch }: { project: Project; onWatch: WatchPro
     <main id="main" tabIndex={-1}>
       <section className="ink project">
         <div className="shell">
-          <a className="text-link" href="/#work">Back to work</a>
+          <a className="text-link" href="/">Back to home</a>
           <div className="project-grid">
             <div>
               <p className="eyebrow">{project.preview ? 'Sample case study' : project.relationship ?? 'Selected Work'}</p>
@@ -419,12 +409,23 @@ function ProjectPage({ project, onWatch }: { project: Project; onWatch: WatchPro
   </>;
 }
 
+function ArchiveLinks({ client, links }: { client: string; links: ArchiveLink[] }) {
+  return <ul className="archive-sources">
+    {links.map(link => <li key={link.url}>
+      <a className="text-link" href={link.url} target="_blank" rel="noreferrer" aria-label={client + ' · ' + link.label + (link.signIn ? ' · Google sign-in required' : '')}>
+        {link.label} <span aria-hidden="true">↗</span>
+      </a>
+      {link.signIn && <small>Google sign-in required</small>}
+    </li>)}
+  </ul>;
+}
+
 function WorkArchivePage() {
   return <>
     <SiteNav />
     <main className="paper work-archive" id="main" tabIndex={-1}>
       <div className="shell">
-        <a className="text-link" href="/#work">Back to selected work</a>
+        <a className="text-link" href="/">Back to home</a>
         <h1>Work archive</h1>
         <p className="archive-intro">Client reels, long-form edits, and project folders from independent work, agency collaborations, and referrals.</p>
         <nav className="archive-nav" aria-label="Archive sections">
@@ -433,18 +434,18 @@ function WorkArchivePage() {
         {workArchive.map(group => <section className="archive-group" key={group.id} id={group.id} aria-labelledby={group.id + '-title'}>
           <h2 id={group.id + '-title'}>{group.title}</h2>
           <ul className="archive-entries">
-            {group.entries.map(entry => <li key={entry.name}>
-              <h3>{entry.name}</h3>
-              {entry.context && <p>{entry.context}</p>}
-              <ul className="archive-sources">
-                {[...(entry.profiles ?? []), ...entry.links].map(link => <li key={link.url}>
-                  <a className="text-link" href={link.url} target="_blank" rel="noreferrer" aria-label={entry.name + ' · ' + link.label + (link.signIn ? ' · Google sign-in required' : '')}>
-                    {link.label} <span aria-hidden="true">↗</span>
-                  </a>
-                  {link.signIn && <small>Google sign-in required</small>}
-                </li>)}
-              </ul>
-            </li>)}
+            {group.entries.map(entry => {
+              const { sources, videos } = archiveEntryMedia(entry);
+              return <li key={entry.name}>
+                <h3>{entry.name}</h3>
+                {entry.context && <p>{entry.context}</p>}
+                <ArchiveLinks client={entry.name} links={videos.length <= 1 ? [...sources, ...videos] : sources} />
+                {videos.length > 1 && <details className="archive-clips">
+                  <summary>{videos.length} videos</summary>
+                  <ArchiveLinks client={entry.name} links={videos} />
+                </details>}
+              </li>;
+            })}
           </ul>
         </section>)}
       </div>
@@ -465,6 +466,18 @@ export function App({ path }: { path: string }) {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     {path === '/' ? <Home onWatch={play} /> : isWorkArchive(path) ? <WorkArchivePage /> : project ? <ProjectPage project={project} onWatch={play} /> : <NotFound />}
-    {watch && <VideoDialog project={watch.project} title={watch.title} returnTo={watch.button} onClose={() => setWatch(null)} />}
+    {watch && <VideoDialog
+      media={{
+        title: watch.title ?? watch.project.title,
+        context: watch.project.preview ? 'Sample video' : 'Selected Work',
+        src: watch.project.video,
+        poster: watch.project.poster,
+        ratio: aspectRatio(watch.project),
+        captions: watch.project.captions,
+        source: watch.project.alternateWatchUrl ? { url: watch.project.alternateWatchUrl, label: 'Watch at source' } : undefined,
+      }}
+      returnTo={watch.button}
+      onClose={() => setWatch(null)}
+    />}
   </>;
 }

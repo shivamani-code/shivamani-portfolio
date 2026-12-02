@@ -1,13 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { aspectRatio, type Project } from './content';
 
-type PlayerProps = { project: Project; title?: string; returnTo: HTMLElement | null; onClose: () => void };
+type PlayerMedia = {
+  title: string;
+  context: string;
+  src?: string | null;
+  poster?: string | null;
+  ratio?: string;
+  captions?: string | null;
+  embed?: string;
+  source?: { url: string; label: string };
+  preview?: boolean;
+};
+type PlayerProps = { media: PlayerMedia; returnTo: HTMLElement | null; onClose: () => void };
 
-export function VideoDialog({ project, title, returnTo, onClose }: PlayerProps) {
+export function VideoDialog({ media, returnTo, onClose }: PlayerProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [attempt, setAttempt] = useState(0);
-  const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>(project.video ? 'loading' : 'error');
+  const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>(media.src ? 'loading' : 'ready');
 
   useEffect(() => {
     const modal = dialog.current;
@@ -47,35 +57,43 @@ export function VideoDialog({ project, title, returnTo, onClose }: PlayerProps) 
   >
     <header className="player-header">
       <div>
-        <p className="eyebrow">{project.preview ? 'Sample video' : 'Selected Work'}</p>
-        <h2 id="player-title">{title ?? project.title}</h2>
+        <p className="eyebrow">{media.context}</p>
+        <h2 id="player-title">{media.title}</h2>
       </div>
       <button className="round-button" type="button" onClick={onClose} autoFocus aria-label="Close player">×</button>
     </header>
     <div className="player-screen">
-      {project.video && <video
+      {media.src && <video
         key={attempt}
         ref={video}
-        src={project.video}
-        poster={project.poster ?? undefined}
-        style={{ aspectRatio: aspectRatio(project) }}
+        src={media.src}
+        poster={media.poster ?? undefined}
+        style={{ aspectRatio: media.ratio }}
         controls
         playsInline
         preload="auto"
-        aria-label={title ?? project.title}
+        aria-label={media.title}
         onCanPlay={() => setPhase('ready')}
         onError={() => setPhase('error')}
       >
-        {project.captions && <track kind="captions" src={project.captions} srcLang="en" label="English" />}
+        {media.captions && <track kind="captions" src={media.captions} srcLang="en" label="English" />}
       </video>}
+      {media.embed && <iframe
+        src={media.embed}
+        title={media.title}
+        className="player-embed"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+      />}
       {phase === 'loading' && <p className="player-message" role="status">Loading video…</p>}
       {phase === 'error' && <div className="player-message player-error">
-        <p role="status">{project.video ? 'The video couldn’t load.' : 'This video is available at the original source.'}</p>
-        <div className="actions">
-          {project.video && <button className="button" type="button" onClick={() => { setPhase('loading'); setAttempt(value => value + 1); }}>Retry</button>}
-          {project.alternateWatchUrl && <a className="button" href={project.alternateWatchUrl}>Watch at source</a>}
-        </div>
+        <p role="status">The video couldn’t load.</p>
+        <div className="actions"><button className="button" type="button" onClick={() => { setPhase('loading'); setAttempt(value => value + 1); }}>Retry</button></div>
       </div>}
     </div>
+    {media.source && <div className="player-footer">
+      {media.preview && <span>Muted preview</span>}
+      <a className="text-link" href={media.source.url} target="_blank" rel="noreferrer">{media.source.label} <span aria-hidden="true">↗</span></a>
+    </div>}
   </dialog>;
 }

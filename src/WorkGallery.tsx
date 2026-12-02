@@ -1,5 +1,5 @@
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
-import { aspectRatio, durationLabel, externalWatch, projectPath, type Project } from './content';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { aspectRatio, externalWatch, type Project } from './content';
 
 export type WatchProject = (project: Project, button: HTMLElement, title?: string) => void;
 
@@ -31,13 +31,21 @@ export function WatchAction({ project, onWatch, className, children, label, styl
 
 export function WorkGallery({ items, onWatch }: { items: Project[]; onWatch: WatchProject }) {
   const [active, setActive] = useState(0);
+  const gallery = useRef<HTMLDivElement>(null);
+  const focusSelection = useRef(false);
   const gesture = useRef<{ x: number; y: number } | null>(null);
   const lastSwipe = useRef(0);
-  const picked = items[active];
-  const pickedSource = externalWatch(picked);
 
-  function select(index: number) {
-    if (index >= 0 && index < items.length) setActive(index);
+  useEffect(() => {
+    if (!focusSelection.current) return;
+    focusSelection.current = false;
+    gallery.current?.querySelector<HTMLElement>('.work-slide.is-current .work-poster-action')?.focus({ preventScroll: true });
+  }, [active]);
+
+  function select(index: number, focusPoster = false) {
+    if (index < 0 || index >= items.length || index === active) return;
+    focusSelection.current = focusPoster;
+    setActive(index);
   }
 
   function swipeEnded(event: PointerEvent) {
@@ -50,13 +58,13 @@ export function WorkGallery({ items, onWatch }: { items: Project[]; onWatch: Wat
     select(active + (dx < 0 ? 1 : -1));
   }
 
-  return <div className="work-gallery" role="region" aria-label="Project gallery"
+  return <div className="work-gallery" ref={gallery} role="region" aria-label="Project gallery"
     onKeyDown={event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const next = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: items.length - 1 }[event.key];
       if (next === undefined) return;
       event.preventDefault();
-      select(next);
+      select(next, true);
     }}
     onPointerDown={event => { if (event.pointerType === 'touch') gesture.current = { x: event.clientX, y: event.clientY }; }}
     onPointerUp={swipeEnded}
@@ -99,7 +107,7 @@ export function WorkGallery({ items, onWatch }: { items: Project[]; onWatch: Wat
                   type="button"
                   className="work-poster-action"
                   onClick={() => {
-                    if (Date.now() - lastSwipe.current >= 400) select(index);
+                    if (Date.now() - lastSwipe.current >= 400) select(index, true);
                   }}
                   aria-label={'Select ' + project.title}
                 />}
@@ -108,24 +116,6 @@ export function WorkGallery({ items, onWatch }: { items: Project[]; onWatch: Wat
           </li>;
         })}
       </ul>
-    </div>
-    <div className="work-caption">
-      <div aria-live="polite" aria-atomic="true" className="work-current">
-        {items.map((project, index) => <div className="work-current-text" key={project.slug} data-current={index === active || undefined} aria-hidden={index !== active}>
-          <p className="eyebrow">{project.relationship ?? (index === 0 ? 'Featured edit' : project.role)}{project.preview ? ' · Sample' : ''}</p>
-          <h3>{project.title}</h3>
-          <p className="work-format">{externalWatch(project) ? project.role : project.ratio}{project.durationSeconds !== null && '  /  ' + durationLabel(project.durationSeconds)}</p>
-        </div>)}
-      </div>
-      <div className="actions work-current-actions">
-        <WatchAction className="button button-fill" project={picked} onWatch={onWatch}><PlayIcon /> {pickedSource?.label ?? 'Watch'}</WatchAction>
-        <a className="button" href={projectPath(picked)}>Details</a>
-      </div>
-      {items.length > 1 && <div className="gallery-controls" role="group" aria-label="Gallery controls">
-        <button className="round-button previous" type="button" aria-label="Previous project" aria-disabled={active === 0} onClick={() => select(active - 1)} />
-        <span aria-hidden="true">{String(active + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
-        <button className="round-button next" type="button" aria-label="Next project" aria-disabled={active === items.length - 1} onClick={() => select(active + 1)} />
-      </div>}
     </div>
   </div>;
 }
