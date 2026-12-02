@@ -4,22 +4,23 @@
     "role": "Video Editor and Freelancer",
     "tagline": "Editing and motion design for creators and brands.",
     "bio": "I'm a freelance Web Developer, Video Editor, and Graphic Designer with 3 years of experience. I combine creativity and technology to build engaging websites, craft compelling videos, and design impactful visuals. I'm passionate about turning ideas into meaningful digital experiences.",
-    "heroImage": {"desktop": null, "mobile": null, "alt": "Shivamani"},
+    "heroImage": {"desktop": "/media/hero-concept.webp", "mobile": "/media/hero-concept-mobile.webp", "alt": ""},
+    "aboutImages": ["/media/window.webp", "/media/edit-suite.webp"],
     "experience": {"display": "3 years", "approved": true},
     "showreelSlug": null,
     "featuredProjectSlug": "jetreal-internship"
   },
   "journey": [
-    {"slug": "jetreal", "name": "Jetreal Agency", "role": "Video editing internship", "dates": null, "contribution": null, "image": null, "approved": true},
-    {"slug": "resbal-digital", "name": "Resbal Digital", "role": "Freelance video editing", "dates": null, "contribution": null, "image": null, "approved": true},
-    {"slug": "ajay", "name": "Revenue Mate", "role": "Freelance video editing", "dates": null, "contribution": null, "image": null, "approved": true},
-    {"slug": "freelanxo", "name": "Freelanxo", "role": "Own agency", "dates": null, "contribution": null, "image": null, "approved": true}
+    {"slug": "jetreal", "name": "Jetreal Agency", "role": "Video editing internship", "dates": null, "contribution": null, "image": "/media/edit-suite.webp", "approved": true},
+    {"slug": "resbal-digital", "name": "Resbal Digital", "role": "Freelance video editing", "dates": null, "contribution": null, "image": "/media/keyboard.webp", "approved": true},
+    {"slug": "ajay", "name": "Revenue Mate", "role": "Freelance video editing", "dates": null, "contribution": null, "image": "/media/window.webp", "approved": true},
+    {"slug": "freelanxo", "name": "Freelanxo", "role": "Own agency", "dates": null, "contribution": null, "image": "/media/edit-suite.webp", "approved": true}
   ],
   "services": [
-    {"slug": "video-editing", "name": "Video Editing", "description": "Story, pacing and polish for reels, shorts and longer videos.", "projectSlugs": [], "approved": true},
-    {"slug": "web-developer", "name": "Web Developer", "description": "Responsive portfolio websites and landing pages.", "projectSlugs": [], "approved": true},
-    {"slug": "graphics-designer", "name": "Graphics Designer", "description": "Graphics for social posts, thumbnails and digital content.", "projectSlugs": [], "approved": true},
-    {"slug": "freelancer", "name": "Freelancer", "description": "Project-based support across video, web and design.", "projectSlugs": [], "approved": true}
+    {"slug": "video-editing", "name": "Video Editing", "description": "Story, pacing and polish for reels, shorts and longer videos.", "image": "/media/edit-suite.webp", "projectSlugs": [], "approved": true},
+    {"slug": "web-developer", "name": "Web Developer", "description": "Responsive portfolio websites and landing pages.", "image": "/media/keyboard.webp", "projectSlugs": [], "approved": true},
+    {"slug": "graphics-designer", "name": "Graphics Designer", "description": "Graphics for social posts, thumbnails and digital content.", "image": "/media/product-study.webp", "projectSlugs": [], "approved": true},
+    {"slug": "freelancer", "name": "Freelancer", "description": "Project-based support across video, web and design.", "image": "/media/window.webp", "projectSlugs": [], "approved": true}
   ],
   "metrics": [
     {"label": "Clients", "display": "50+", "definition": null, "asOf": null, "approved": false},

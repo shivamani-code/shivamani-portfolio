@@ -208,8 +208,7 @@ function Services() {
         {services.map((service, index) => {
           const isSelected = service.slug === selection;
           const isPreviewed = preview?.slug === service.slug;
-          const art = galleryProjects.find(project => service.projectSlugs.includes(project.slug))?.poster
-            ?? (inPreview ? ['/media/edit-suite.webp', '/media/keyboard.webp', '/media/product-study.webp', '/media/window.webp'][index] : undefined);
+          const art = galleryProjects.find(project => service.projectSlugs.includes(project.slug))?.poster ?? service.image;
           return <li key={service.slug} className={isSelected ? 'is-selected' : ''} style={{ '--fan': index - (services.length - 1) / 2 } as CSSProperties}>
             <button type="button" className="service-card" aria-pressed={isSelected} aria-controls="service-description" data-preview={isPreviewed || undefined}
               onPointerEnter={event => {

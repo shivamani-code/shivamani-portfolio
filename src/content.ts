@@ -46,7 +46,7 @@ type Portfolio = {
     featuredProjectSlug: string | null;
   };
   journey: { slug: string; name: string; role: string | null; dates: string | null; contribution: string | null; image: string | null; approved: boolean }[];
-  services: { slug: string; name: string; description: string; projectSlugs: string[]; approved: boolean }[];
+  services: { slug: string; name: string; description: string; image?: string; projectSlugs: string[]; approved: boolean }[];
   metrics: { label: string; display: string; definition: string | null; asOf: string | null; approved: boolean }[];
   clients: { name: string; logo: string | null; url: string | null; approved: boolean }[];
   projects: Project[];
@@ -289,6 +289,7 @@ export function validateContent(assetExists: (path: string) => boolean, raw: Por
   }
 
   for (const value of [portrait, portraitMobile, ...aboutImages, ...journey.map(item => item.image), ...journeyImages]) asset(value);
+  for (const service of services) asset(service.image);
   for (const profile of Object.values(profileDetails)) asset(profile.avatar);
   for (const id of playable) {
     const { preview, poster } = previewFor(id);

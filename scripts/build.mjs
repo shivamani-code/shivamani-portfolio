@@ -45,16 +45,15 @@ await build({
 });
 
 const { render, routes, settings, validateContent } = await import(pathToFileURL(join(renderDir, 'prerender.js')).href);
-validateContent(path => existsSync(join('public', path.slice(1))), source);
 await build({ plugins, build: { outDir: output, emptyOutDir: true } });
 
 const previewOnly = [
-  'edit-study.mp4', 'edit-study.webp', 'edit-suite.webp', 'hero-concept-mobile.webp', 'hero-concept.webp',
-  'keyboard.webp', 'product-study.mp4', 'product-study.webp', 'sound-study.mp4', 'sound-study.webp', 'window.webp',
+  'edit-study.mp4', 'edit-study.webp', 'product-study.mp4', 'sound-study.mp4', 'sound-study.webp',
 ];
 if (!preview) {
   await Promise.all(previewOnly.map(file => rm(join(output, 'media', file), { force: true })));
 }
+validateContent(path => existsSync(join(output, path.slice(1))), source);
 
 const template = await readFile(join(output, 'index.html'), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, character => (

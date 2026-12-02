@@ -15,9 +15,9 @@ Edit `src/content.json` using `CONTENT.md` as the brief. Put approved media in `
 
 To complete the portfolio, supply an approved cutout portrait, the About and Journey photos, and a showreel with up to four approved project entries. Each project needs its poster, approved playable source, original aspect ratio, role, brief, editing decision, and credits. Confirm the Journey details, experience and impact figures, service descriptions, client display permissions, and public contact details.
 
-The local preview contains clearly labeled draft proof, generated imagery, and silent sample clips. The production build excludes preview material, draft projects, and unapproved proof. Set a project's status to `published` and its `rightsApproved` flag once publication rights and credits are confirmed.
+Both builds include the configured portrait illustration and section imagery. The preview also includes draft content and silent sample videos. Production uses the approval flags in `src/content.json`. Set a project's status to `published` and its `rightsApproved` flag once publication rights and credits are confirmed.
 
-## Preview imagery
+## Illustrative imagery
 
 The built-in image generator created the portrait and stills in `public/media/`.
 
